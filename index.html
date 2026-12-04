@@ -1,160 +1,300 @@
-<!doctype html>
-<html lang="zh-Hant-HK">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>蔡天鳳案錢流時間線</title>
-<meta name="description" content="HCCC 198/2025 庭上披露嘅金錢流向，按傳媒審訊報道整理，逐項附來源。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-  :root {
-    --bg: #faf9f6; --fg: #1d1d1f; --muted: #6b6b70; --line: #dcd9d2;
-    --card: #ffffff; --accent: #8a1c1c; --tag-t: #eef2f8; --tag-t-fg: #2a4a7a;
-    --tag-p: #f8efe6; --tag-p-fg: #7a4a1a; --tag-c: #edf6ee; --tag-c-fg: #245a2c;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141416; --fg: #ececef; --muted: #9a9aa2; --line: #2e2e33;
-      --card: #1c1c20; --accent: #e07a6e; --tag-t: #1f2a3a; --tag-t-fg: #9bb8e6;
-      --tag-p: #3a2a1c; --tag-p-fg: #e6bb8a; --tag-c: #1d3022; --tag-c-fg: #9fd6a8;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 1.75rem; line-height: 1.3; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 20px; }
-  .note {
-    border-left: 3px solid var(--accent); background: var(--card);
-    padding: 12px 16px; margin: 0 0 28px; font-size: .92rem;
-  }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; font-size: .85rem; }
-  .tag { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
-  .t { background: var(--tag-t); color: var(--tag-t-fg); }
-  .p { background: var(--tag-p); color: var(--tag-p-fg); }
-  .c { background: var(--tag-c); color: var(--tag-c-fg); }
-  ol.tl { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--line); }
-  ol.tl > li { position: relative; margin: 0 0 24px; }
-  ol.tl > li::before {
-    content: ""; position: absolute; left: -27px; top: 8px; width: 12px; height: 12px;
-    border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
-  }
-  .when { font-weight: 700; color: var(--accent); font-size: .95rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-top: 6px; }
-  .card h2 { font-size: 1.05rem; margin: 0 0 6px; line-height: 1.45; }
-  .card p { margin: 6px 0; }
-  .amt { font-variant-numeric: tabular-nums; font-weight: 700; }
-  .src { font-size: .8rem; color: var(--muted); margin-top: 8px; }
-  .src a { color: var(--muted); }
-  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
-  footer a { color: var(--muted); }
+/* Layout: a single-column ledger read top to bottom in three acts (流入 → 收返 → 之後), with a sticky running tally that follows the reader's scroll and freezes on 2023-02-21 */
+:root{
+  --bg:#ECEFF2; --surface:#FFFFFF; --ink:#18212C; --muted:#5A6573; --line:#C9CFD7; --tint:#E3E8EE;
+  --in:#1F5FA8; --back:#9A6A12; --src:#4E7A5A; --legal:#B3261E;
+  --display:"Noto Serif TC","Songti TC",serif;
+  --body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151B; --surface:#1A2029; --ink:#E5E8ED; --muted:#9AA4B1; --line:#2E3743; --tint:#232B36;
+  --in:#6FA8F0; --back:#E2B24C; --src:#86BC93; --legal:#F07B70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151B; --surface:#1A2029; --ink:#E5E8ED; --muted:#9AA4B1; --line:#2E3743; --tint:#232B36;
+  --in:#6FA8F0; --back:#E2B24C; --src:#86BC93; --legal:#F07B70; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:28px 64px;display:grid;gap:28px}
+header{display:grid;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,6vw,44px);line-height:1.2;margin:0;text-wrap:balance}
+.lede{margin:0;max-width:62ch}
+.notice{font-size:13px;color:var(--muted);border-left:3px solid var(--legal);padding:6px 0 6px 12px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+
+.tally{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.tally .lbl{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.tally .val{font-family:var(--mono);font-weight:600;font-size:clamp(22px,5vw,30px);font-variant-numeric:tabular-nums;color:var(--in);line-height:1.1;transition:color .3s}
+.tally .when{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right}
+.tally .note{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.tally .val.back{color:var(--back)}
+.pair{display:flex;gap:24px;flex-wrap:wrap;min-width:0}
+.tally.stopped .val{color:var(--muted)}
+.where{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.wr{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:4px 14px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
+.wr:first-child{border-top:0}
+.wr .n{font-weight:500}
+.wr .m{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14px;color:var(--in);white-space:nowrap;text-align:right}
+.wr .s{font-size:14px}
+.pill{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
+.pill.stuck{color:var(--legal)} .pill.gone{color:var(--back)} .pill.held{color:var(--muted)}
+@media (max-width:560px){.wr{grid-template-columns:minmax(0,1fr) auto}.wr .s{grid-column:1/-1}}
+.sum{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+.sum b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600}
+.meter{grid-column:1/-1;height:4px;background:var(--tint);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--in);transition:width .4s ease}
+.tally.stopped .meter i{background:var(--muted)}
+
+.ctrl{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px}
+.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:84px;justify-content:center}
+.btn:focus-visible{outline:2px solid var(--in);outline-offset:2px}
+.ctrl .speed{margin-left:auto;font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.ctrl select{font:inherit;font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 4px}
+.act{display:grid;gap:12px}
+.act-h{display:grid;gap:2px;padding-top:8px}
+.act-h .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.act-h h2{font-family:var(--display);font-weight:600;font-size:24px;margin:0}
+.act-h p{margin:0;font-size:14px;color:var(--muted);max-width:60ch}
+
+.list{display:grid;gap:0;border-left:2px solid var(--line);margin-left:4px}
+.ent{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 14px;padding:12px 0 12px 16px;position:relative;align-items:start}
+.ent::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:2px;background:var(--c,var(--muted))}
+.ent .d{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px}
+.ent .t{font-weight:500}
+.ent .x{font-size:13px;color:var(--muted);margin-top:2px}
+.ent .a{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;text-align:right;color:var(--c,var(--ink));padding-top:1px}
+.ent.in{--c:var(--in)} .ent.back{--c:var(--back)} .ent.src{--c:var(--src)} .ent.legal{--c:var(--legal)}
+.ent.active{background:linear-gradient(90deg,var(--tint),transparent 85%)}
+@media (max-width:520px){.ent{grid-template-columns:minmax(0,1fr) auto}.ent .d{grid-column:1/-1;padding:0}}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:3px;background:var(--tint);color:var(--muted);margin-left:6px;white-space:nowrap;vertical-align:1px}
+.tag.fact{color:var(--in)} .tag.wit{color:var(--back)} .tag.doc{color:var(--legal)} .tag.me{font-style:italic}
+
+.stop{padding:72px 0;display:grid;gap:10px;justify-items:start}
+.stop .d{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.stop p{font-family:var(--display);font-size:clamp(22px,5vw,30px);font-weight:600;margin:0}
+
+.q{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px}
+.q h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0}
+.q p{margin:0}
+footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
+footer a{color:var(--in)}
+@media (prefers-reduced-motion:reduce){.meter i,.tally .val{transition:none}}
 </style>
-</head>
-<body>
-<main>
-  <h1>蔡天鳳案錢流時間線</h1>
-  <p class="sub">HCCC 198/2025 庭上披露嘅金錢流向</p>
 
-  <div class="note">
-    本頁按香港及國際傳媒嘅審訊報道整理，每項附原始報道連結。除標明「裁決」外，內容均為證人證供、被告證供或控方陳詞，<strong>唔代表法庭已裁定屬實</strong>。各傳媒引述嘅數字間有出入，以法庭正式紀錄為準。
-  </div>
-
+<div class="wrap">
+<header>
+  <div class="eyebrow">HCCC 198/2025 · 庭上披露嘅金錢流向</div>
+  <h1>十年錢流，止於2023年2月21日</h1>
+  <p class="lede">由蔡天鳳18歲開始，一筆一筆跟住錢點樣流：邊個出錢，流去邊度，掛咗喺邊個名下，然後2022年開始逐樣收返。向下拉，頂部計數會跟住時間累積。</p>
+  <p class="notice">2026年12月4日，陪審團裁定鄺港傑、鄺球、鄺港智謀殺罪成。以下金錢內容係控方指控、承認事實、證人證供或法庭文件；陪審團裁決唔交代理由，唔代表每項金錢指控都已獲證實。死者子女一律唔列出。</p>
   <div class="legend">
-    <span><span class="tag t">證供</span> 證人／被告庭上作供</span>
-    <span><span class="tag p">控方</span> 控方陳詞或指稱</span>
-    <span><span class="tag c">裁決</span> 陪審團裁決／法官判刑</span>
+    <span><i class="sw" style="background:var(--src)"></i>資金來源</span>
+    <span><i class="sw" style="background:var(--in)"></i>流向鄺家</span>
+    <span><i class="sw" style="background:var(--back)"></i>蔡要求收返</span>
+    <span><i class="sw" style="background:var(--legal)"></i>法律行動</span>
   </div>
+</header>
 
-  <ol class="tl">
-    <li>
-      <div class="when">2014 – 2019</div>
-      <div class="card">
-        <h2><span class="tag t">證供</span> 鄺球稱經內地錢莊分批匯約 <span class="amt">HK$3,000 萬</span> 俾蔡天鳳置業</h2>
-        <p>鄺球作供時稱，佢將內地生意收入透過地下錢莊／找換店分批匯港，由蔡提取現金，合共約 3,000 萬元，用作買樓。佢承認冇文件證明呢啲收入；控方盤問時質疑佢喺內地賺錢嘅說法。</p>
-        <p class="src">來源：<a href="https://www.thestandard.com.hk/news/article/348773/Kwong-Kau-says-he-transferred-30m-to-Abby-Choi-for-Kadooria-flat">The Standard</a> · <a href="https://eastweek.stheadline.com/witness/22822/">東週刊</a> · <a href="https://www.dimsumdaily.hk/prosecutors-challenge-kwong-kaus-mainland-wealth-claims-during-abby-choi-murder-trial/">Dimsum Daily</a></p>
-      </div>
-    </li>
+<div class="tally" id="tally">
+  <div class="pair">
+    <div>
+      <div class="lbl">流入鄺家（已披露）</div>
+      <div class="val" id="val">0</div>
+    </div>
+    <div>
+      <div class="lbl">嘔返出嚟（已披露）</div>
+      <div class="val back" id="rec">0</div>
+    </div>
+  </div>
+  <div class="when" id="when">2013</div>
+  <div class="meter"><i id="bar"></i></div>
+  <div class="note" id="note">只計庭上有披露金額嘅項目；海南物業、名車、生活費等金額未披露，冇計入。</div>
+  <div class="ctrl">
+    <button class="btn primary" id="play" type="button" aria-label="暫停自動播放">❚❚ 暫停</button>
+    <button class="btn" id="prev" type="button" aria-label="上一筆">‹ 上一筆</button>
+    <button class="btn" id="next" type="button" aria-label="下一筆">下一筆 ›</button>
+    <label class="speed" for="spd">速度
+      <select id="spd"><option value="4200">慢</option><option value="2800" selected>正常</option><option value="1700">快</option></select>
+    </label>
+  </div>
+</div>
 
-    <li>
-      <div class="when">2019</div>
-      <div class="card">
-        <h2><span class="tag t">證供</span> 加多利山（Kadooria）單位以約 <span class="amt">HK$6,060 萬</span> 購入，業權登記喺鄺球名下</h2>
-        <p>報道引述，樓價由蔡天鳳以兩張支票支付，款項來自佢嘅戶口，但業權登記喺鄺球名下。控方稱咁做係為避雙倍印花稅；鄺球就話佢負責一半樓價。</p>
-        <p>法官引導陪審團時指出，若只為避稅，點解唔用其他冇住宅物業嘅人登記，庭上冇解釋；陪審團可考慮「蔡承認鄺球有出資」呢個推論。</p>
-        <p class="src">來源：<a href="https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60413848/">香港01 懶人包</a> · <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/19/abby-chois-ex-father-in-law-tells-court-he-put-hk30m-towards-purchase-of-luxury-flat">The Star</a></p>
-      </div>
-    </li>
+<div id="acts"></div>
 
-    <li>
-      <div class="when">2019</div>
-      <div class="card">
-        <h2><span class="tag t">證供</span> 發展商佣金回贈 <span class="amt">HK$697.27 萬</span> 以支票付予鄺球</h2>
-        <p>負責交易嘅地產經紀作供：代理行收到發展商 13.5% 佣金共約 818.18 萬元，應鄺球要求將其中 697.27 萬元以支票俾鄺球作「置業回贈」。鄺球承認收取，稱係發展商回贈、蔡同鄺港智同意俾佢，否認曾向經紀索取佣金。</p>
-        <p class="src">來源：<a href="https://www.thestandard.com.hk/news/article/346085/Court-hears-Kwong-Kau-received-697m-rebate-on-Kadoorie-Hill-flat-funded-by-Abby-Choi">The Standard</a> · <a href="https://www.tkww.hk/epaper/view/newsDetail/2112963951288520704.html">文匯報</a> · <a href="https://news.tvb.com/tc/1201943-%E8%94%A1%E5%A4%A9%E9%B3%B3%E7%A2%8E%E5%B1%8D%E6%A1%88%E7%B6%93%E7%B4%80%E7%A2%BA%E8%AA%8D%E5%8A%A0%E5%A4%9A%E5%88%A9%E5%B1%B1%E7%89%A9%E6%A5%AD%E6%88%90%E4%BA%A4%E6%96%87%E4%BB%B6%E6%9C%89%E9%84%BA%E7%90%83%E7%B0%BD%E5%90%8D%E6%8C%87%E5%B0%8D%E6%96%B9%E5%8F%AF%E7%8D%B2%E4%BD%A3%E9%87%91%E5%9B%9E%E8%B4%88">TVB</a></p>
-      </div>
-    </li>
+<section style="display:grid;gap:12px" id="whereis" data-run="after">
+  <div class="act-h">
+    <div class="k">而家</div>
+    <h2>啲錢而家喺邊</h2>
+    <p>流入鄺家嘅資產，到今日有幾多嘔返出嚟。截至審訊第10日，冇一筆有披露金額係確認交返蔡天鳳遺產。</p>
+  </div>
+  <div class="sum">
+    <span>流入（已披露）<b style="color:var(--in)">8,560萬</b></span>
+    <span>確認交返遺產<b style="color:var(--back)">0</b></span>
+    <span>凍結或被檢獲<b style="color:var(--legal)">加多利山單位、5隻錶、約68萬現金</b></span>
+  </div>
+  <div class="where" id="where"></div>
+</section>
 
-    <li>
-      <div class="when">持續</div>
-      <div class="card">
-        <h2><span class="tag t">證供</span> 蔡每月俾鄺球約 <span class="amt">HK$2 萬</span> 生活費，並讓鄺家父母住加多利山單位</h2>
-        <p>蔡母作供稱鄺球依賴蔡每月約 2 萬元生活費。控方形容蔡向鄺家提供「慷慨」嘅生活費，並讓鄺港智父母住喺加多利山單位。</p>
-        <p class="src">來源：<a href="https://www.dimsumdaily.hk/mother-of-abby-choi-reveals-substantial-monthly-allowance-and-details-relationship-origins-with-alex-kwong-during-murder-trial/">Dimsum Daily</a> · <a href="https://www.scmp.com/news/hong-kong/law-and-crime/article/3370164/abby-chois-ex-father-law-cunning-old-fox-who-clung-her-wealth-court-told">SCMP</a></p>
-      </div>
-    </li>
+<section class="q">
+  <h2>條數對唔埋嘅位</h2>
+  <p>帳面成交7280萬，實付6060萬，差1200幾萬，庭上未解釋。<span class="tag fact">承認事實</span></p>
+  <p>錶行戶口入2500萬，買錶約1700萬，事後餘約140萬，即約660萬未交代。<span class="tag me">按報道數字推算</span></p>
+  <p>一層樓可以話係為慳印花稅；海南物業、勞斯萊斯、七人車都掛同一個人名下，就唔係慳稅解釋得到。<span class="tag wit">蔡母證供</span></p>
+  <p>為慳約900萬印花稅借名，最後政府追討約1.279億。<span class="tag doc">法庭文件</span></p>
+  <p>鄺球作供稱2014至2019年陸續匯款約3,000萬俾蔡天鳳一齊買樓，即單位一半；蔡母否認，指買樓錢全由女兒出。<span class="tag">被告證供</span></p>
+</section>
 
-    <li>
-      <div class="when">持續</div>
-      <div class="card">
-        <h2><span class="tag t">證供</span> 蔡投資數以百萬計於鄺港智嘅名錶炒賣生意</h2>
-        <p>庭上證供指，蔡繼續投放數以百萬元計資金，參與鄺港智經營嘅名錶炒賣生意。</p>
-        <p class="src">來源：<a href="https://abc17news.com/news/national-world/cnn-world/2026/12/03/how-young-love-money-and-greed-led-to-an-influencers-murder/">CNN（經 ABC17 轉載）</a></p>
-      </div>
-    </li>
+<footer>
+  <div>出處標籤：<span class="tag fact">承認事實</span> 控辯雙方同意；<span class="tag">控方陳詞</span> 控方指控，未經證明；<span class="tag wit">蔡母證供</span> 證人證供，盤問進行中；<span class="tag doc">法庭文件</span> 入稟狀或公開紀錄；<span class="tag me">推算</span> 由報道數字計出。</div>
+  <div>資料來源：<a href="https://thewitnesshk.com/" target="_blank" rel="noopener">法庭線</a>、<a href="https://www.hk01.com/" target="_blank" rel="noopener">香港01</a>、<a href="https://news.mingpao.com/" target="_blank" rel="noopener">明報</a>、<a href="https://www.stheadline.com/" target="_blank" rel="noopener">星島</a>、<a href="https://thecollectivehk.com/" target="_blank" rel="noopener">集誌社</a> 審訊報道，截至2026年10月6日（審訊第10日）；鄺球作供及裁決部分更新至2026年12月4日。</div>
+</footer>
+</div>
 
-    <li>
-      <div class="when">2022</div>
-      <div class="card">
-        <h2><span class="tag t">證供</span> 蔡打算賣加多利山單位，搬近仔女喺屯門嘅學校</h2>
-        <p>蔡母盤問下同意，蔡唔一定要賣價值逾 6,000 萬嘅加多利山單位，先可以為鄺家喺屯門買約 2,000 萬元物業。鄺球否認曾阻撓蔡出售單位。</p>
-        <p class="src">來源：<a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/19/abby-chois-ex-father-in-law-tells-court-he-put-hk30m-towards-purchase-of-luxury-flat">The Star</a> · <a href="https://world-today-journal.com/abby-choi-trial-mother-testifies-on-property-and-financial-disputes-with-kwongs/">World Today Journal</a></p>
-      </div>
-    </li>
+<script>
+const TAG={fact:["fact","承認事實"],pros:["","控方陳詞"],wit:["wit","蔡母證供"],doc:["doc","法庭文件"],me:["me","推算"],def:["","辯方盤問"]};
+const tag=k=>`<span class="tag ${TAG[k][0]}">${TAG[k][1]}</span>`;
+// add = 萬 added to the running tally (known amounts flowing to / registered under the Kwong side)
+const ACTS=[
+ {k:"2013 – 2021",h:"一・錢流入",p:"蔡家同譚家嘅錢，經蔡天鳳，流向鄺家。",items:[
+  {d:"2013",c:"src",t:"18歲懷孕、休學、結婚",x:"鄺港智冇工作，一家開支由蔡嘅繼父負擔",a:"",s:"pros"},
+  {d:"2013 後",c:"src",t:"繼父交俾蔡投資",x:"控方話繼父喺內地做建築生意",a:"逾1,000萬",s:"pros"},
+  {d:"2015",c:"in",t:"鄺港智棄保潛逃，開始被通緝",x:"黃金騙案涉款約629萬；通緝期間冇出入境紀錄，但往返兩地",a:"",s:"doc"},
+  {d:"2016 起",c:"src",t:"譚家開始俾錢蔡",x:"蔡同譚方駿擺酒，未註冊；另獲送曼克頓山單位約4,200萬",a:"3億+",s:"wit"},
+  {d:"2019",c:"in",t:"騙案受害人獲全數賠償",x:"資金來源不明；控方話有證供顯示蔡一直喺財政上協助鄺",a:"約629萬",s:"pros"},
+  {d:"2019-07",c:"in",t:"加多利山單位登記鄺球名下",x:"帳面7,280萬；蔡母話錢由譚家出，譚父唔知情；同年付清，冇按揭",a:"6,060萬",add:6060,s:"fact"},
+  {d:"2019 起",c:"in",t:"豪裝、七人車、司機、兩名家傭、每月生活費",x:"鄺球夫婦同兩名孫入住加多利山",a:"未披露",s:"pros"},
+  {d:"未披露",c:"in",t:"海南物業、勞斯萊斯、七人車登記鄺球名下",x:"蔡母話用佢個名係「照顧佢」",a:"未披露",s:"wit"},
+  {d:"2020-07",c:"in",t:"鄺球以綠表買居屋",x:"名下已有加多利山單位，仍借九成半按揭207萬；當時綠表冇資產審查",a:"218萬",s:"doc"},
+  {d:"2020 – 22",c:"in",t:"錶行戶口：俾鄺港智買錶",x:"約1,700萬用嚟買錶，再帶返內地做貿易",a:"2,500萬",add:2500,s:"pros"},
+ ]},
+ {k:"2022",h:"二・收返",p:"同一年，錢唔再流出，蔡開始逐樣攞返。",items:[
+  {d:"2022 中",c:"back",t:"鄺港智話唔夠錢投資，蔡叫佢還返",x:"譚方駿拒絕再俾錢",a:"",s:"wit"},
+  {d:"2022-06",c:"back",t:"蔡要求鄺球簽授權書賣樓",x:"打算賣加多利山，喺屯門另買單位俾佢哋住；鄺球拒絕",a:"",s:"pros"},
+  {d:"2022-07",c:"back",t:"再要求，再被拒",x:"控方指鄺球企圖打蔡，被譚方駿阻止",a:"",s:"pros"},
+  {d:"2022-09",c:"back",t:"蔡唔想鄺球影響子女",x:"鄺球搬去鄺港傑屋企住",a:"",s:"pros"},
+  {d:"2022-11",c:"legal",t:"蔡母威脅起訴",x:"要求鄺球搬離加多利山單位",a:"",s:"pros"},
+  {d:"2022-11-07",c:"back",t:"鄺球簽授權書；即日放盤",x:"同期海南物業、名車亦要求出售",a:"7,500萬",s:"fact"},
+  {d:"2022-12-04",c:"back",t:"減價",x:"一個月內減800萬",a:"6,700萬",s:"fact"},
+  {d:"2022-12-06",c:"back",t:"經紀佣金由1%加到1.5%",x:"蔡希望趁授權書有效盡快賣出",a:"1.5%",s:"fact"},
+ ]}
+];
+const AFTER={k:"2023 – 2026",h:"三・之後",p:"錢冇再流動，只剩下追討。",items:[
+  {d:"2023-03",c:"legal",t:"蔡母入稟：鄺球只係信託持有",x:"要求交回加多利山業權，禁止出售（HCA 328/2023）",a:"",s:"doc"},
+  {d:"2025-07",c:"legal",t:"律政司代印花稅署入稟追討鄺球",x:"從價印花稅782.6萬＋買家印花稅1,092萬＋10倍罰款1.092億",a:"1.279億",s:"doc"},
+  {d:"2025",c:"legal",t:"居屋斷供，銀行入稟收樓",x:"其後銀主以315萬售出",a:"195.7萬",s:"doc"},
+  {d:"2026-09-30",c:"legal",t:"高等法院開審",x:"控方開案：「金錢係本案根源」",a:"",s:"pros"},
+  {d:"2026-10-06",c:"legal",t:"辯方盤問",x:"問：如果只為避稅，點解唔登記喺譚方駿或者蔡母名下？",a:"",s:"def"},
+]};
+const MAX=6060+2500;
 
-    <li>
-      <div class="when">控方案情</div>
-      <div class="card">
-        <h2><span class="tag p">控方</span> 「金錢似乎係本案根源」</h2>
-        <p>控方指，單位登記喺鄺球名下，出售要佢配合；若蔡死亡或失蹤，鄺球可從單位得益。控方同時指，邊個出錢買樓、點解登記喺鄺球名下等爭議，對謀殺控罪而言最終並不相干。</p>
-        <p class="src">來源：<a href="https://www.cnn.com/2026/09/30/china/hong-kong-abby-choi-murder-trial-begins-intl-hnk">CNN</a> · <a href="https://www.thestandard.com.hk/news/article/349837/Prosecution-says-Abby-Choi-murder-was-premeditated-as-trial-nears-close">The Standard</a></p>
-      </div>
-    </li>
+const fmt=n=>n.toLocaleString("en-US")+"萬";
+const row=(it,i)=>`<div class="ent ${it.c}" data-run="${i}" data-d="${it.d}"><div class="d">${it.d}</div><div style="min-width:0"><div class="t">${it.t}</div><div class="x">${it.x}${tag(it.s)}</div></div><div class="a">${it.a}</div></div>`;
 
-    <li>
-      <div class="when">2023 年 2 月</div>
-      <div class="card">
-        <h2><span class="tag p">控方</span> 鄺港智喺碼頭被截，身上有用蔡資金買嘅名錶</h2>
-        <p>控方稱，警方喺碼頭截停企圖離港嘅鄺港智，佢當時攜帶以蔡嘅錢作投資買入嘅名貴手錶。</p>
-        <p class="src">來源：<a href="https://www.thestandard.com.hk/news/article/350450/Abby-Choi-murder-trial-Ex-husband-former-father-in-law-and-brother-in-law-found-guilty-of-murder">The Standard</a></p>
-      </div>
-    </li>
+let run=0, idx=0; const RUN=[]; let html="";
+ACTS.forEach(act=>{
+  html+=`<section class="act"><div class="act-h"><div class="k">${act.k}</div><h2>${act.h}</h2><p>${act.p}</p></div><div class="list">`;
+  act.items.forEach(it=>{run+=it.add||0;RUN.push({v:run,d:it.d});html+=row(it,idx++)});
+  html+=`</div></section>`;
+});
+html+=`<section class="stop" id="stop" data-run="stop"><div class="d">2023-02-21</div><p>蔡天鳳失蹤。</p></section>`;
+html+=`<section class="act"><div class="act-h"><div class="k">${AFTER.k}</div><h2>${AFTER.h}</h2><p>${AFTER.p}</p></div><div class="list">`;
+AFTER.items.forEach(it=>{html+=row(it,"after")});
+html+=`</div></section>`;
+document.getElementById("acts").innerHTML=html;
 
-    <li>
-      <div class="when">2026 年 12 月</div>
-      <div class="card">
-        <h2><span class="tag c">裁決</span> 三人謀殺罪成，判終身監禁</h2>
-        <p>陪審團一致裁定鄺港傑、鄺球謀殺罪成，鄺港智以 7 比 1 大比數罪成。三人早前已承認阻止合法埋葬屍體罪。暫委法官祁彥輝形容案件「唔止係謀殺，係屠殺」，指鄺球係幕後主要推手，三人均判終身監禁。</p>
-        <p class="src">來源：<a href="https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60418113/">香港01</a> · <a href="https://www.thestandard.com.hk/news/article/350450/Abby-Choi-murder-trial-Ex-husband-former-father-in-law-and-brother-in-law-found-guilty-of-murder">The Standard</a> · <a href="https://www.dimsumdaily.hk/judge-condemns-abby-choi-killing-as-slaughter-and-sentences-alex-kwong-kwong-kau-and-anthony-kwong-to-life-imprisonment/">Dimsum Daily</a></p>
-      </div>
-    </li>
-  </ol>
+const WHERE=[
+ ["加多利山單位","6,060萬","stuck","未賣出","被禁止出售，蔡母追討業權嘅信託官司未判；政府另向鄺球追討約1.279億印花稅連罰款","doc"],
+ ["錶行戶口","2,500萬","stuck","餘約140萬","約1,700萬變咗名錶；案發後鄺港智致電要攞返錶同款，並叫職員刪對話","pros"],
+ ["名錶","約1,700萬","held","部分檢獲","鄺港智被捕時身上5隻被警方檢獲，其餘去向未披露","fact"],
+ ["現金","約68萬","held","被檢獲","鄺港智被捕時身上搜出","fact"],
+ ["海南物業","未披露","gone","已賣出","鄺球簽委託書後由蔡母親戚售出，金額未披露","wit"],
+ ["七人車","未披露","gone","已賣出","登記鄺球名下","wit"],
+ ["勞斯萊斯","未披露","stuck","仍喺深圳","登記鄺球名下；鄺港智被捕時身上有車匙","wit"],
+ ["騙案賠償","約629萬","gone","已賠出","2019年賠俾受害人，資金來源不明","pros"],
+ ["尚文苑居屋（鄺球自置）","218萬","gone","銀主售出","斷供後被銀行收樓，以315萬售出","doc"]
+];
+document.getElementById("where").innerHTML=WHERE.map(w=>`<div class="wr"><div class="n">${w[0]}</div><div class="m">${w[1]}</div><div class="s"><span class="pill ${w[2]}">${w[3]}</span>${w[4]}${tag(w[5])}</div></div>`).join("");
 
-  <footer>
-    整理自公開傳媒報道，只作資料彙編，並非法律意見。如發現錯漏，請以法庭紀錄及原始報道為準。<br>
-    紀念蔡天鳳。
-  </footer>
-</main>
-</body>
-</html>
+const tally=document.getElementById("tally"), val=document.getElementById("val"), when=document.getElementById("when"), bar=document.getElementById("bar"), note=document.getElementById("note");
+const NOTE0=note.textContent;
+function setTo(key){
+  if(key==="stop"||key==="after"){
+    tally.classList.add("stopped");
+    val.textContent=fmt(RUN[RUN.length-1].v); bar.style.width="100%";
+    when.textContent=key==="stop"?"2023-02-21":"之後";
+    note.textContent="2023年2月21日之後，冇再有錢流入；有披露金額、確認交返遺產嘅：0。去向見下面「啲錢而家喺邊」。";
+    return;
+  }
+  tally.classList.remove("stopped");
+  const r=RUN[+key]; val.textContent=r.v?fmt(r.v):"0";
+  bar.style.width=(r.v/MAX*100)+"%"; when.textContent=r.d; note.textContent=NOTE0;
+}
+const ents=[...document.querySelectorAll("[data-run]")];
+function onScroll(){
+  const line=tally.getBoundingClientRect().bottom+40;
+  let cur=null;
+  for(const e of ents){ if(e.getBoundingClientRect().top<=line) cur=e; else break; }
+  ents.forEach(e=>e.classList.toggle("active",e===cur&&e.classList.contains("ent")));
+  curIdx=cur?ents.indexOf(cur):-1;
+  setTo(cur?cur.dataset.run:"0");
+}
+let curIdx=-1, tick=false;
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+addEventListener("resize",onScroll);
+onScroll();
+
+/* ---- autoplay ---- */
+const playBtn=document.getElementById("play"), prevBtn=document.getElementById("prev"), nextBtn=document.getElementById("next"), spd=document.getElementById("spd");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let playing=false, timer=null, target=-1;
+function goTo(i){
+  i=Math.max(0,Math.min(ents.length-1,i)); target=i;
+  const el=ents[i];
+  const top=el.getBoundingClientRect().top+scrollY-tally.getBoundingClientRect().height-24;
+  scrollTo({top:Math.max(0,top),behavior:reduce?"auto":"smooth"});
+}
+function delayFor(i){
+  const base=+spd.value;
+  return ents[i]&&ents[i].id==="stop"? base*2.2 : base;
+}
+function stepAuto(){
+  clearTimeout(timer);
+  const nxt=(target<0?Math.max(curIdx,-1):target)+1;
+  if(nxt>=ents.length){setPlaying(false,true);return}
+  goTo(nxt);
+  timer=setTimeout(stepAuto,delayFor(nxt));
+}
+function setPlaying(on,ended){
+  playing=on; clearTimeout(timer);
+  if(on){playBtn.textContent="❚❚ 暫停";playBtn.setAttribute("aria-label","暫停自動播放");timer=setTimeout(stepAuto,400)}
+  else{playBtn.textContent=ended?"↺ 重播":"▶ 播放";playBtn.setAttribute("aria-label",ended?"由頭再播":"開始自動播放")}
+}
+playBtn.addEventListener("click",()=>{
+  if(playing){setPlaying(false);return}
+  if(playBtn.textContent.includes("重播")){target=-1;scrollTo({top:0,behavior:reduce?"auto":"smooth"});setTimeout(()=>setPlaying(true),600);return}
+  target=curIdx; setPlaying(true);
+});
+const base=()=>target>=0?target:curIdx;
+prevBtn.addEventListener("click",()=>{setPlaying(false);goTo(base()-1)});
+nextBtn.addEventListener("click",()=>{setPlaying(false);goTo(base()+1)});
+spd.addEventListener("change",()=>{if(playing){clearTimeout(timer);timer=setTimeout(stepAuto,+spd.value)}});
+// any manual scrolling by the reader pauses autoplay
+const manual=()=>{if(playing){setPlaying(false)}target=-1};
+addEventListener("wheel",manual,{passive:true});
+addEventListener("touchstart",e=>{if(!e.target.closest(".ctrl"))manual()},{passive:true});
+addEventListener("keydown",e=>{if(["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(e.key)&&!e.target.closest("button,select"))manual()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlaying(false)});
+// starts on its own after a short beat, unless the reader prefers reduced motion
+if(reduce||scrollY>40){setPlaying(false)}else{playing=true;timer=setTimeout(stepAuto,2500)}
+</script>
+
+</body></html>
