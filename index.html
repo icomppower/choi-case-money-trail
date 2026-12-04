@@ -1,9 +1,17 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>蔡天鳳案錢流時間線</title>
+<meta name="description" content="十年錢流，止於2023年2月21日。HCCC 198/2025 庭上披露嘅金錢流向。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
 /* Layout: a single-column ledger read top to bottom in three acts (流入 → 收返 → 之後), with a sticky running tally that follows the reader's scroll and freezes on 2023-02-21 */
 :root{
   --bg:#ECEFF2; --surface:#FFFFFF; --ink:#18212C; --muted:#5A6573; --line:#C9CFD7; --tint:#E3E8EE;
@@ -11,6 +19,7 @@
   --display:"Noto Serif TC","Songti TC",serif;
   --body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#11151B; --surface:#1A2029; --ink:#E5E8ED; --muted:#9AA4B1; --line:#2E3743; --tint:#232B36;
@@ -19,7 +28,7 @@
   --bg:#11151B; --surface:#1A2029; --ink:#E5E8ED; --muted:#9AA4B1; --line:#2E3743; --tint:#232B36;
   --in:#6FA8F0; --back:#E2B24C; --src:#86BC93; --legal:#F07B70; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;margin:0;padding:0}
 .wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:28px 64px;display:grid;gap:28px}
 header{display:grid;gap:10px}
 .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted)}
@@ -89,13 +98,15 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:6px}
 footer a{color:var(--in)}
 @media (prefers-reduced-motion:reduce){.meter i,.tally .val{transition:none}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 <header>
   <div class="eyebrow">HCCC 198/2025 · 庭上披露嘅金錢流向</div>
   <h1>十年錢流，止於2023年2月21日</h1>
   <p class="lede">由蔡天鳳18歲開始，一筆一筆跟住錢點樣流：邊個出錢，流去邊度，掛咗喺邊個名下，然後2022年開始逐樣收返。向下拉，頂部計數會跟住時間累積。</p>
-  <p class="notice">2026年12月4日，陪審團裁定鄺港傑、鄺球、鄺港智謀殺罪成。以下金錢內容係控方指控、承認事實、證人證供或法庭文件；陪審團裁決唔交代理由，唔代表每項金錢指控都已獲證實。死者子女一律唔列出。</p>
+  <p class="notice">2026年12月4日，陪審團裁定鄺港傑、鄺球、鄺港智謀殺罪成，法官即時判三人終身監禁，並指鄺球係計劃幕後主要推手。以下金錢內容係控方指控、承認事實、證人證供或法庭文件；陪審團裁決唔交代理由，唔代表每項金錢指控都已獲證實。死者子女一律唔列出。</p>
   <div class="legend">
     <span><i class="sw" style="background:var(--src)"></i>資金來源</span>
     <span><i class="sw" style="background:var(--in)"></i>流向鄺家</span>
@@ -111,7 +122,7 @@ footer a{color:var(--in)}
       <div class="val" id="val">0</div>
     </div>
     <div>
-      <div class="lbl">嘔返出嚟（已披露）</div>
+      <div class="lbl" id="recl">蔡要求收返（已披露）</div>
       <div class="val back" id="rec">0</div>
     </div>
   </div>
@@ -156,6 +167,7 @@ footer a{color:var(--in)}
 <footer>
   <div>出處標籤：<span class="tag fact">承認事實</span> 控辯雙方同意；<span class="tag">控方陳詞</span> 控方指控，未經證明；<span class="tag wit">蔡母證供</span> 證人證供，盤問進行中；<span class="tag doc">法庭文件</span> 入稟狀或公開紀錄；<span class="tag me">推算</span> 由報道數字計出。</div>
   <div>資料來源：<a href="https://thewitnesshk.com/" target="_blank" rel="noopener">法庭線</a>、<a href="https://www.hk01.com/" target="_blank" rel="noopener">香港01</a>、<a href="https://news.mingpao.com/" target="_blank" rel="noopener">明報</a>、<a href="https://www.stheadline.com/" target="_blank" rel="noopener">星島</a>、<a href="https://thecollectivehk.com/" target="_blank" rel="noopener">集誌社</a> 審訊報道，截至2026年10月6日（審訊第10日）；鄺球作供及裁決部分更新至2026年12月4日。</div>
+  <div>整理方法：本頁用AI協助整理公開審訊報道，每項資料標明出處類別。取捨、分析同判斷由作者負責。</div>
 </footer>
 </div>
 
@@ -182,7 +194,7 @@ const ACTS=[
   {d:"2022-07",c:"back",t:"再要求，再被拒",x:"控方指鄺球企圖打蔡，被譚方駿阻止",a:"",s:"pros"},
   {d:"2022-09",c:"back",t:"蔡唔想鄺球影響子女",x:"鄺球搬去鄺港傑屋企住",a:"",s:"pros"},
   {d:"2022-11",c:"legal",t:"蔡母威脅起訴",x:"要求鄺球搬離加多利山單位",a:"",s:"pros"},
-  {d:"2022-11-07",c:"back",t:"鄺球簽授權書；即日放盤",x:"同期海南物業、名車亦要求出售",a:"7,500萬",s:"fact"},
+  {d:"2022-11-07",c:"back",t:"鄺球簽授權書；即日放盤",x:"同期海南物業、名車亦要求出售",a:"7,500萬",back:6060,s:"fact"},
   {d:"2022-12-04",c:"back",t:"減價",x:"一個月內減800萬",a:"6,700萬",s:"fact"},
   {d:"2022-12-06",c:"back",t:"經紀佣金由1%加到1.5%",x:"蔡希望趁授權書有效盡快賣出",a:"1.5%",s:"fact"},
  ]}
@@ -193,16 +205,17 @@ const AFTER={k:"2023 – 2026",h:"三・之後",p:"錢冇再流動，只剩下�
   {d:"2025",c:"legal",t:"居屋斷供，銀行入稟收樓",x:"其後銀主以315萬售出",a:"195.7萬",s:"doc"},
   {d:"2026-09-30",c:"legal",t:"高等法院開審",x:"控方開案：「金錢係本案根源」",a:"",s:"pros"},
   {d:"2026-10-06",c:"legal",t:"辯方盤問",x:"問：如果只為避稅，點解唔登記喺譚方駿或者蔡母名下？",a:"",s:"def"},
+  {d:"2026-12-04",c:"legal",t:"三人謀殺罪成，判終身監禁",x:"法官形容「唔只係謀殺，係屠殺」，指鄺球係計劃幕後主要推手；遺體部分至今下落不明",a:"終身",s:"doc"},
 ]};
 const MAX=6060+2500;
 
 const fmt=n=>n.toLocaleString("en-US")+"萬";
 const row=(it,i)=>`<div class="ent ${it.c}" data-run="${i}" data-d="${it.d}"><div class="d">${it.d}</div><div style="min-width:0"><div class="t">${it.t}</div><div class="x">${it.x}${tag(it.s)}</div></div><div class="a">${it.a}</div></div>`;
 
-let run=0, idx=0; const RUN=[]; let html="";
+let run=0, back=0, idx=0; const RUN=[]; let html="";
 ACTS.forEach(act=>{
   html+=`<section class="act"><div class="act-h"><div class="k">${act.k}</div><h2>${act.h}</h2><p>${act.p}</p></div><div class="list">`;
-  act.items.forEach(it=>{run+=it.add||0;RUN.push({v:run,d:it.d});html+=row(it,idx++)});
+  act.items.forEach(it=>{run+=it.add||0;back+=it.back||0;RUN.push({v:run,r:back,d:it.d});html+=row(it,idx++)});
   html+=`</div></section>`;
 });
 html+=`<section class="stop" id="stop" data-run="stop"><div class="d">2023-02-21</div><p>蔡天鳳失蹤。</p></section>`;
@@ -224,18 +237,20 @@ const WHERE=[
 ];
 document.getElementById("where").innerHTML=WHERE.map(w=>`<div class="wr"><div class="n">${w[0]}</div><div class="m">${w[1]}</div><div class="s"><span class="pill ${w[2]}">${w[3]}</span>${w[4]}${tag(w[5])}</div></div>`).join("");
 
-const tally=document.getElementById("tally"), val=document.getElementById("val"), when=document.getElementById("when"), bar=document.getElementById("bar"), note=document.getElementById("note");
+const tally=document.getElementById("tally"), rec=document.getElementById("rec"), recl=document.getElementById("recl"), val=document.getElementById("val"), when=document.getElementById("when"), bar=document.getElementById("bar"), note=document.getElementById("note");
 const NOTE0=note.textContent;
 function setTo(key){
   if(key==="stop"||key==="after"){
     tally.classList.add("stopped");
     val.textContent=fmt(RUN[RUN.length-1].v); bar.style.width="100%";
+    recl.textContent="確認交返遺產"; rec.textContent="0";
     when.textContent=key==="stop"?"2023-02-21":"之後";
     note.textContent="2023年2月21日之後，冇再有錢流入；有披露金額、確認交返遺產嘅：0。去向見下面「啲錢而家喺邊」。";
     return;
   }
   tally.classList.remove("stopped");
   const r=RUN[+key]; val.textContent=r.v?fmt(r.v):"0";
+  recl.textContent="蔡要求收返（已披露）"; rec.textContent=r.r?fmt(r.r):"0";
   bar.style.width=(r.v/MAX*100)+"%"; when.textContent=r.d; note.textContent=NOTE0;
 }
 const ents=[...document.querySelectorAll("[data-run]")];
@@ -297,4 +312,5 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)se
 if(reduce||scrollY>40){setPlaying(false)}else{playing=true;timer=setTimeout(stepAuto,2500)}
 </script>
 
-</body></html>
+</body>
+</html>
